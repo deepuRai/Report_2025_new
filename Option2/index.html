@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLA Delivery Analytics Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="delivery-truck-animation">
+            <div class="truck">
+                <div class="truck-body"></div>
+                <div class="truck-wheels">
+                    <div class="wheel wheel-1"></div>
+                    <div class="wheel wheel-2"></div>
+                </div>
+            </div>
+            <div class="loading-text">Loading Delivery Analytics...</div>
+        </div>
+    </div>
+
+    <!-- Header with 3D Effects -->
+    <header class="app-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-icon-3d">
+                    <span class="material-icons">local_shipping</span>
+                </div>
+                <div class="header-title">
+                    <h1>OLA Delivery Analytics</h1>
+                    <p>Real-time Timeliness Performance Dashboard</p>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-card">
+                        <div class="stat-value">93.2%</div>
+                        <div class="stat-label">On-Time Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">22.6min</div>
+                        <div class="stat-label">Avg Delivery</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="header-glow"></div>
+    </header>
+
+    <!-- Navigation with Standard Tabs -->
+    <nav class="nav-container">
+        <div class="container">
+            <div class="nav-tabs">
+                <button class="nav-btn active" data-component="monthly">
+                    <span class="material-icons">calendar_month</span>
+                    <span>Monthly Reports</span>
+                    <div class="nav-glow"></div>
+                </button>
+                <button class="nav-btn" data-component="weekly">
+                    <span class="material-icons">date_range</span>
+                    <span>Weekly Reports</span>
+                    <div class="nav-glow"></div>
+                </button>
+                <button class="nav-btn" data-component="yearly">
+                    <span class="material-icons">trending_up</span>
+                    <span>Yearly Reports</span>
+                    <div class="nav-glow"></div>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard Content -->
+    <main class="dashboard-main">
+        <div class="container">
+            <!-- Component 1: Monthly Delivery Timeliness -->
+            <section id="monthly" class="dashboard-section active">
+                <div class="section-hero">
+                    <div class="hero-content">
+                        <h2 class="section-title">Monthly Delivery Timeliness</h2>
+                        <p class="section-subtitle">Comprehensive monthly on-time delivery performance and delay analysis</p>
+                    </div>
+                    <div class="hero-animation">
+                        <div class="floating-packages">
+                            <div class="package package-1"></div>
+                            <div class="package package-2"></div>
+                            <div class="package package-3"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-container-3d" data-tilt="true">
+                        <div class="chart-card">
+                            <div class="card-header">
+                                <h3>Monthly On-Time Delivery Rate</h3>
+                                <div class="status-indicator success"></div>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-wrapper" style="height: 350px; position: relative;">
+                                    <canvas id="monthlyTimelinessPie"></canvas>
+                                </div>
+                            </div>
+                            <div class="card-glow"></div>
+                        </div>
+                    </div>
+
+                    <div class="chart-container-3d" data-tilt="true">
+                        <div class="chart-card">
+                            <div class="card-header">
+                                <h3>Monthly Delivery Time Trends</h3>
+                                <div class="status-indicator info"></div>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-wrapper" style="height: 350px; position: relative;">
+                                    <canvas id="monthlyTrendsLine"></canvas>
+                                </div>
+                            </div>
+                            <div class="card-glow"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-grid-3d">
+                    <div class="grid-card">
+                        <div class="card-header">
+                            <h3>Monthly Performance Details</h3>
+                            <div class="grid-controls">
+                                <button class="control-btn" onclick="exportData('monthly')">
+                                    <span class="material-icons">download</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-wrapper">
+                                <table class="performance-table" id="monthlyTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Month</th>
+                                            <th>On-Time %</th>
+                                            <th>Avg Time (min)</th>
+                                            <th>Total Deliveries</th>
+                                            <th>Customer Satisfaction</th>
+                                            <th>Peak Hour</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="monthlyTableBody">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Component 2: Weekly Delivery Performance -->
+            <section id="weekly" class="dashboard-section">
+                <div class="section-hero">
+                    <div class="hero-content">
+                        <h2 class="section-title">Weekly Delivery Performance</h2>
+                        <p class="section-subtitle">Weekly efficiency metrics and driver performance analysis</p>
+                    </div>
+                    <div class="hero-animation">
+                        <div class="delivery-route">
+                            <div class="route-point start"></div>
+                            <div class="route-point mid"></div>
+                            <div class="route-point end"></div>
+                            <div class="route-line"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-container-3d" data-tilt="true">
+                        <div class="chart-card">
+                            <div class="card-header">
+                                <h3>Weekly Delivery Distribution</h3>
+                                <div class="status-indicator warning"></div>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-wrapper" style="height: 350px; position: relative;">
+                                    <canvas id="weeklyDistributionPie"></canvas>
+                                </div>
+                            </div>
+                            <div class="card-glow"></div>
+                        </div>
+                    </div>
+
+                    <div class="chart-container-3d" data-tilt="true">
+                        <div class="chart-card">
+                            <div class="card-header">
+                                <h3>Weekly Performance Trends</h3>
+                                <div class="status-indicator success"></div>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-wrapper" style="height: 350px; position: relative;">
+                                    <canvas id="weeklyPerformanceLine"></canvas>
+                                </div>
+                            </div>
+                            <div class="card-glow"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-grid-3d">
+                    <div class="grid-card">
+                        <div class="card-header">
+                            <h3>Weekly Performance Details</h3>
+                            <div class="grid-controls">
+                                <button class="control-btn" onclick="exportData('weekly')">
+                                    <span class="material-icons">download</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-wrapper">
+                                <table class="performance-table" id="weeklyTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Week</th>
+                                            <th>On-Time Rate %</th>
+                                            <th>Avg Time (min)</th>
+                                            <th>Deliveries</th>
+                                            <th>Driver Efficiency %</th>
+                                            <th>Complaints</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="weeklyTableBody">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Component 3: Yearly Delivery Analytics -->
+            <section id="yearly" class="dashboard-section">
+                <div class="section-hero">
+                    <div class="hero-content">
+                        <h2 class="section-title">Yearly Delivery Analytics</h2>
+                        <p class="section-subtitle">Long-term delivery improvement trends and comprehensive analytics</p>
+                    </div>
+                    <div class="hero-animation">
+                        <div class="growth-chart">
+                            <div class="growth-bar bar-1"></div>
+                            <div class="growth-bar bar-2"></div>
+                            <div class="growth-bar bar-3"></div>
+                            <div class="growth-bar bar-4"></div>
+                            <div class="growth-bar bar-5"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-container-3d" data-tilt="true">
+                        <div class="chart-card">
+                            <div class="card-header">
+                                <h3>Delivery Improvement Factors</h3>
+                                <div class="status-indicator success"></div>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-wrapper" style="height: 350px; position: relative;">
+                                    <canvas id="yearlyImprovementPie"></canvas>
+                                </div>
+                            </div>
+                            <div class="card-glow"></div>
+                        </div>
+                    </div>
+
+                    <div class="chart-container-3d" data-tilt="true">
+                        <div class="chart-card">
+                            <div class="card-header">
+                                <h3>Yearly Delivery Trends</h3>
+                                <div class="status-indicator info"></div>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-wrapper" style="height: 350px; position: relative;">
+                                    <canvas id="yearlyTrendsLine"></canvas>
+                                </div>
+                            </div>
+                            <div class="card-glow"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-grid-3d">
+                    <div class="grid-card">
+                        <div class="card-header">
+                            <h3>Yearly Analytics Details</h3>
+                            <div class="grid-controls">
+                                <button class="control-btn" onclick="exportData('yearly')">
+                                    <span class="material-icons">download</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-wrapper">
+                                <table class="performance-table" id="yearlyTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Year</th>
+                                            <th>Avg On-Time %</th>
+                                            <th>Avg Time (min)</th>
+                                            <th>Total Deliveries</th>
+                                            <th>Customer Retention %</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="yearlyTableBody">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Floating Action Button -->
+    <div class="fab-container">
+        <button class="fab" onclick="toggleDashboardMode()">
+            <span class="material-icons">speed</span>
+        </button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Data Delivery Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body data-color-scheme="dark">
+    <!-- Cinematic Loading Sequence -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="logo-animation">
+                <span class="material-icons">analytics</span>
+            </div>
+            <div class="loading-text">Executive Dashboard</div>
+            <div class="loading-particles"></div>
+            <div class="loading-progress">
+                <div class="progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="executive-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-brand">
+                    <span class="material-icons">dashboard</span>
+                    <div class="brand-text">
+                        <h1>Executive Data Delivery Dashboard</h1>
+                        <p>Multi-Application Performance Analytics</p>
+                    </div>
+                </div>
+                <div class="header-status">
+                    <div class="status-indicator active">
+                        <span class="indicator-dot"></span>
+                        <span>Real-time</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Application Selection -->
+    <nav class="application-nav">
+        <div class="container">
+            <div class="app-cards">
+                <div class="app-card active" data-app="customerExperience">
+                    <div class="app-icon">
+                        <span class="material-icons">person_outline</span>
+                    </div>
+                    <div class="app-info">
+                        <h3>Customer Experience</h3>
+                        <p>Journey & Satisfaction Analytics</p>
+                    </div>
+                    <div class="app-metrics">
+                        <span class="metric-value">94.7%</span>
+                        <span class="metric-label">Success Rate</span>
+                    </div>
+                </div>
+                
+                <div class="app-card" data-app="financialIntelligence">
+                    <div class="app-icon">
+                        <span class="material-icons">account_balance</span>
+                    </div>
+                    <div class="app-info">
+                        <h3>Financial Intelligence</h3>
+                        <p>Regulatory & Risk Analytics</p>
+                    </div>
+                    <div class="app-metrics">
+                        <span class="metric-value">97.8%</span>
+                        <span class="metric-label">Success Rate</span>
+                    </div>
+                </div>
+                
+                <div class="app-card" data-app="supplyChainOps">
+                    <div class="app-icon">
+                        <span class="material-icons">local_shipping</span>
+                    </div>
+                    <div class="app-info">
+                        <h3>Supply Chain Ops</h3>
+                        <p>Inventory & Logistics Tracking</p>
+                    </div>
+                    <div class="app-metrics">
+                        <span class="metric-value">91.4%</span>
+                        <span class="metric-label">Success Rate</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Time Period Navigation -->
+    <div class="period-navigation">
+        <div class="container">
+            <div class="period-tabs">
+                <button class="period-tab active" data-period="monthly">
+                    <span class="material-icons">calendar_month</span>
+                    <span>Monthly Reports</span>
+                </button>
+                <button class="period-tab" data-period="weekly">
+                    <span class="material-icons">calendar_view_week</span>
+                    <span>Weekly Reports</span>
+                </button>
+                <button class="period-tab" data-period="yearly">
+                    <span class="material-icons">trending_up</span>
+                    <span>Yearly Reports</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Content -->
+    <main class="dashboard-main">
+        <div class="container">
+            <!-- Executive KPIs -->
+            <section class="kpi-section">
+                <div class="kpi-cards" id="kpiCards">
+                    <!-- KPI cards will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-section">
+                <div class="chart-grid">
+                    <!-- Performance Distribution Pie Chart -->
+                    <div class="chart-card executive-card">
+                        <div class="card-header">
+                            <div class="header-content">
+                                <h3 id="pieChartTitle">Performance Distribution</h3>
+                                <p id="pieChartSubtitle">Success vs Failure Analysis</p>
+                            </div>
+                            <div class="chart-controls">
+                                <button class="control-btn" data-action="export">
+                                    <span class="material-icons">file_download</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container" style="height: 400px; position: relative;">
+                                <canvas id="performancePieChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trend Analysis Line Chart -->
+                    <div class="chart-card executive-card">
+                        <div class="card-header">
+                            <div class="header-content">
+                                <h3 id="lineChartTitle">Performance Trends</h3>
+                                <p id="lineChartSubtitle">Time-series Analysis</p>
+                            </div>
+                            <div class="chart-controls">
+                                <button class="control-btn" data-action="export">
+                                    <span class="material-icons">file_download</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container" style="height: 400px; position: relative;">
+                                <canvas id="performanceLineChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comparative Bar Chart -->
+                    <div class="chart-card executive-card">
+                        <div class="card-header">
+                            <div class="header-content">
+                                <h3 id="barChartTitle">Comparative Analysis</h3>
+                                <p id="barChartSubtitle">Cross-period Comparison</p>
+                            </div>
+                            <div class="chart-controls">
+                                <button class="control-btn" data-action="export">
+                                    <span class="material-icons">file_download</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container" style="height: 400px; position: relative;">
+                                <canvas id="performanceBarChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Distribution Histogram -->
+                    <div class="chart-card executive-card">
+                        <div class="card-header">
+                            <div class="header-content">
+                                <h3 id="histogramTitle">Time Distribution</h3>
+                                <p id="histogramSubtitle">Processing Time Analysis</p>
+                            </div>
+                            <div class="chart-controls">
+                                <button class="control-btn" data-action="export">
+                                    <span class="material-icons">file_download</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container" style="height: 400px; position: relative;">
+                                <canvas id="timeHistogram"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Executive Data Grid -->
+            <section class="data-grid-section">
+                <div class="executive-card">
+                    <div class="card-header">
+                        <div class="header-content">
+                            <h3 id="gridTitle">Executive Data Grid</h3>
+                            <p id="gridSubtitle">Detailed Performance Metrics</p>
+                        </div>
+                        <div class="grid-controls">
+                            <button class="control-btn" data-action="filter">
+                                <span class="material-icons">filter_list</span>
+                            </button>
+                            <button class="control-btn" data-action="export">
+                                <span class="material-icons">file_download</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table class="executive-table" id="dataGrid">
+                                <thead id="tableHeader">
+                                    <!-- Headers will be populated by JavaScript -->
+                                </thead>
+                                <tbody id="tableBody">
+                                    <!-- Data will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Executive Footer -->
+    <footer class="executive-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>&copy; 2024 Executive Analytics Platform | Last updated: <span id="lastUpdated"></span></p>
+                </div>
+                <div class="footer-actions">
+                    <button class="btn btn--secondary" data-action="refresh">
+                        <span class="material-icons">refresh</span>
+                        <span>Refresh Data</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

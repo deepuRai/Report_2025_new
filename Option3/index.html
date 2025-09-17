@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLA Executive Reports Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Premium Loading Animation -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-container">
+            <div class="loading-logo">
+                <div class="logo-circle">
+                    <div class="logo-inner"></div>
+                </div>
+                <div class="loading-text">OLA</div>
+                <div class="loading-subtitle">Executive Analytics</div>
+            </div>
+            <div class="loading-particles">
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+            </div>
+            <div class="loading-progress">
+                <div class="progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Executive Header -->
+    <header class="executive-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-brand">
+                    <div class="brand-logo">
+                        <span class="material-icons">analytics</span>
+                    </div>
+                    <div class="brand-content">
+                        <h1>OLA Executive Dashboard</h1>
+                        <p>Advanced Data Delivery Analytics</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <div class="export-actions">
+                        <button class="btn-icon" id="exportBtn">
+                            <span class="material-icons">file_download</span>
+                        </button>
+                        <button class="btn-icon" id="printBtn">
+                            <span class="material-icons">print</span>
+                        </button>
+                    </div>
+                    <div class="theme-toggle" id="themeToggle">
+                        <span class="material-icons">brightness_6</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Primary Navigation - Applications -->
+    <nav class="primary-nav">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="nav-indicator primary-indicator"></div>
+                <button class="nav-tab primary-tab active" data-app="application1">
+                    <div class="tab-icon">
+                        <span class="material-icons">directions_car</span>
+                    </div>
+                    <div class="tab-content">
+                        <span class="tab-title">Application1</span>
+                        <span class="tab-subtitle">OLA Rides Service</span>
+                    </div>
+                    <div class="tab-glow"></div>
+                </button>
+                <button class="nav-tab primary-tab" data-app="application2">
+                    <div class="tab-icon">
+                        <span class="material-icons">restaurant</span>
+                    </div>
+                    <div class="tab-content">
+                        <span class="tab-title">Application2</span>
+                        <span class="tab-subtitle">OLA Foods Delivery</span>
+                    </div>
+                    <div class="tab-glow"></div>
+                </button>
+                <button class="nav-tab primary-tab" data-app="application3">
+                    <div class="tab-icon">
+                        <span class="material-icons">business</span>
+                    </div>
+                    <div class="tab-content">
+                        <span class="tab-title">Application3</span>
+                        <span class="tab-subtitle">OLA Corporate</span>
+                    </div>
+                    <div class="tab-glow"></div>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Secondary Navigation - Time Periods -->
+    <nav class="secondary-nav">
+        <div class="container">
+            <div class="nav-wrapper secondary-wrapper">
+                <div class="nav-indicator secondary-indicator"></div>
+                <button class="nav-tab secondary-tab active" data-period="monthly">
+                    <div class="tab-icon">
+                        <span class="material-icons">calendar_view_month</span>
+                    </div>
+                    <div class="tab-content">
+                        <span class="tab-title">Monthly Reports</span>
+                        <span class="tab-subtitle">Detailed Performance</span>
+                    </div>
+                </button>
+                <button class="nav-tab secondary-tab" data-period="weekly">
+                    <div class="tab-icon">
+                        <span class="material-icons">view_week</span>
+                    </div>
+                    <div class="tab-content">
+                        <span class="tab-title">Weekly Reports</span>
+                        <span class="tab-subtitle">Operational Insights</span>
+                    </div>
+                </button>
+                <button class="nav-tab secondary-tab" data-period="yearly">
+                    <div class="tab-icon">
+                        <span class="material-icons">trending_up</span>
+                    </div>
+                    <div class="tab-content">
+                        <span class="tab-title">Yearly Reports</span>
+                        <span class="tab-subtitle">Strategic Trends</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard Content -->
+    <main class="dashboard-main">
+        <div class="container">
+            <!-- Executive KPI Section -->
+            <section class="kpi-section">
+                <div class="section-header">
+                    <h2 id="sectionTitle">OLA Rides - Monthly Performance</h2>
+                    <div class="header-accent"></div>
+                </div>
+                <div class="kpi-grid" id="kpiGrid">
+                    <!-- KPIs populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Executive Charts Portfolio -->
+            <section class="charts-portfolio">
+                <div class="charts-grid">
+                    <!-- Pie Chart - Executive Summary -->
+                    <div class="chart-card executive-card">
+                        <div class="card-header">
+                            <h3>Executive Summary</h3>
+                            <div class="chart-type-indicator">PIE CHART</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container" style="height: 400px; position: relative;">
+                                <canvas id="executivePieChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="card-glow pie-glow"></div>
+                    </div>
+
+                    <!-- Line Chart - Trend Analysis -->
+                    <div class="chart-card executive-card">
+                        <div class="card-header">
+                            <h3>Performance Trends</h3>
+                            <div class="chart-type-indicator">LINE CHART</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container" style="height: 400px; position: relative;">
+                                <canvas id="executiveLineChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="card-glow line-glow"></div>
+                    </div>
+
+                    <!-- Bar Chart - Comparative Analysis -->
+                    <div class="chart-card executive-card">
+                        <div class="card-header">
+                            <h3>Comparative Analysis</h3>
+                            <div class="chart-type-indicator">BAR CHART</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container" style="height: 400px; position: relative;">
+                                <canvas id="executiveBarChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="card-glow bar-glow"></div>
+                    </div>
+
+                    <!-- Histogram - Distribution Analysis -->
+                    <div class="chart-card executive-card">
+                        <div class="card-header">
+                            <h3>Distribution Analysis</h3>
+                            <div class="chart-type-indicator">HISTOGRAM</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container" style="height: 400px; position: relative;">
+                                <canvas id="executiveHistogramChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="card-glow histogram-glow"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Executive Data Grid -->
+            <section class="data-grid-section">
+                <div class="section-header">
+                    <h3>Executive Data Grid</h3>
+                    <div class="grid-actions">
+                        <div class="search-box">
+                            <span class="material-icons">search</span>
+                            <input type="text" id="gridSearch" placeholder="Search data...">
+                        </div>
+                        <button class="btn-secondary" id="exportGrid">
+                            <span class="material-icons">file_download</span>
+                            Export
+                        </button>
+                    </div>
+                </div>
+                <div class="executive-grid-container">
+                    <div class="grid-header" id="gridHeader">
+                        <!-- Headers populated by JavaScript -->
+                    </div>
+                    <div class="grid-body" id="gridBody">
+                        <!-- Data populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Floating Background Elements -->
+    <div class="background-elements">
+        <div class="floating-particle" style="--delay: 0s; --x: 20%; --y: 30%;"></div>
+        <div class="floating-particle" style="--delay: 2s; --x: 80%; --y: 70%;"></div>
+        <div class="floating-particle" style="--delay: 4s; --x: 60%; --y: 20%;"></div>
+        <div class="floating-particle" style="--delay: 6s; --x: 10%; --y: 80%;"></div>
+        <div class="floating-particle" style="--delay: 8s; --x: 90%; --y: 40%;"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
